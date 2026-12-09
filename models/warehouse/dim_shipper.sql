@@ -1,0 +1,46 @@
+select
+    row_number() over (order by shipper_id) as shipper_key,
+    shipper_id,
+    shipper_company,
+    last_name,
+    first_name,
+    email_address,
+    job_title,
+    business_phone,
+    home_phone,
+    mobile_phone,
+    fax_number,
+    address,
+    city,
+    state_province,
+    zip_postal_code,
+    country_region,
+    web_page,
+    notes,
+    attachments,
+    current_timestamp as insertion_timestamp
+from {{ ref('stg_shippers') }}
+
+union all
+
+select
+    0 as shipper_key,
+    null::integer as shipper_id,
+    'Unknown' as shipper_company,
+    null::varchar as last_name,
+    null::varchar as first_name,
+    null::varchar as email_address,
+    null::varchar as job_title,
+    null::varchar as business_phone,
+    null::varchar as home_phone,
+    null::varchar as mobile_phone,
+    null::varchar as fax_number,
+    null::varchar as address,
+    null::varchar as city,
+    null::varchar as state_province,
+    null::varchar as zip_postal_code,
+    null::varchar as country_region,
+    null::varchar as web_page,
+    null::varchar as notes,
+    null::varchar as attachments,
+    current_timestamp as insertion_timestamp
