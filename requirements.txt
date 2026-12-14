@@ -1,2 +1,5 @@
 duckdb
 dbt-duckdb
+streamlit
+pandas
+numpy
